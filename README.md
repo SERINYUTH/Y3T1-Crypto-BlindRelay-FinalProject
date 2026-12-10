@@ -34,5 +34,5 @@ Coming soon.
 
 ## Team
 
-- Member 1: TBD
-- Member 2: TBD
+- Member 1: Nhem Sun Serinyuth
+- Member 2: Phon PhornaryDydonal

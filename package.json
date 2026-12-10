@@ -1,0 +1,15 @@
+{
+  "name": "blindrelay",
+  "version": "1.0.0",
+  "description": "Interactive E2EE demo with a live MITM visualizer",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  }
+}
