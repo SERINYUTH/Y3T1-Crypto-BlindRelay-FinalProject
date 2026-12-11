@@ -2,6 +2,7 @@ import http from "node:http";   //built-in for making web server
 import path from "node:path";   //built file path that work on any OS
 import { readFile } from "node:fs/promises";    //read file from disk (promise version use await() so sys doesn't freeze while reading)
 import { WebSocketServer } from "ws";   //live-connection part
+import { handleConnection } from "./relay.js";
 
 const PORT = 3000;
 const CLIENT_DIR = path.join(import.meta.dirname, "..", "client");
@@ -38,19 +39,7 @@ const server = http.createServer(async (req, res) => {
 // 2. WebSocket server: shares the same port
 const wss = new WebSocketServer({ server });
 
-wss.on("connection", (socket) => {
-  console.log("A client connected. Total:", wss.clients.size);
-
-  socket.send(JSON.stringify({ type: "welcome", text: "Connected to BlindRelay" }));
-
-  socket.on("message", (data) => {
-    console.log("Received:", data.toString());
-  });
-
-  socket.on("close", () => {
-    console.log("A client disconnected. Total:", wss.clients.size);
-  });
-});
+wss.on("connection", handleConnection);
 
 server.listen(PORT, () => {
   console.log(`BlindRelay running at http://localhost:${PORT}`);
