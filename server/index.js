@@ -1,7 +1,7 @@
-import http from "node:http";
-import path from "node:path";
-import { readFile } from "node:fs/promises";
-import { WebSocketServer } from "ws";
+import http from "node:http";   //built-in for making web server
+import path from "node:path";   //built file path that work on any OS
+import { readFile } from "node:fs/promises";    //read file from disk (promise version use await() so sys doesn't freeze while reading)
+import { WebSocketServer } from "ws";   //live-connection part
 
 const PORT = 3000;
 const CLIENT_DIR = path.join(import.meta.dirname, "..", "client");

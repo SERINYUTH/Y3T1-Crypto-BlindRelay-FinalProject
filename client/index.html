@@ -1,8 +1,88 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"><title>BlindRelay</title></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlindRelay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-  <h1>BlindRelay</h1>
-  <p>Server is working. Open the browser console (F12) to test the WebSocket.</p>
+
+  <!-- TOP BAR: session controls -->
+  <header class="topbar">
+    <h1>BlindRelay</h1>
+    <div class="topbar-buttons">
+      <button id="btn-start">Start Session</button>
+      <button id="btn-verify" disabled>Verify Safety Numbers</button>
+      <button id="btn-reset">Reset</button>
+    </div>
+  </header>
+
+  <!-- THREE PANES -->
+  <main class="panes">
+
+    <!-- LEFT: ALICE -->
+    <section class="pane" id="pane-alice">
+      <h2>Alice <span class="role">Sender</span></h2>
+      <div class="status" id="alice-status">Waiting</div>
+
+      <div class="info">
+        <label>Public key</label>
+        <code id="alice-pubkey">-</code>
+        <label>Safety Number</label>
+        <code class="safety" id="alice-safety">-</code>
+      </div>
+
+      <div class="chat" id="alice-chat"></div>
+
+      <form class="chat-form" id="alice-form">
+        <input type="text" id="alice-input" placeholder="Message as Alice" disabled>
+        <button type="submit" id="alice-send" disabled>Send</button>
+      </form>
+    </section>
+
+    <!-- MIDDLE: RELAY / ATTACKER -->
+    <section class="pane pane-relay" id="pane-relay">
+      <h2>Relay <span class="role">Untrusted</span></h2>
+      <div class="status" id="relay-status">Idle</div>
+
+      <div class="toggles">
+        <label class="toggle">
+          <input type="checkbox" id="toggle-e2ee">
+          <span>E2EE</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-mitm">
+          <span>Simulate MITM</span>
+        </label>
+        <button id="btn-tamper" type="button">Arm Tamper</button>
+      </div>
+
+      <h3>What the relay sees</h3>
+      <div class="packet-log" id="packet-log"></div>
+    </section>
+
+    <!-- RIGHT: BOB -->
+    <section class="pane" id="pane-bob">
+      <h2>Bob <span class="role">Receiver</span></h2>
+      <div class="status" id="bob-status">Waiting</div>
+
+      <div class="info">
+        <label>Public key</label>
+        <code id="bob-pubkey">-</code>
+        <label>Safety Number</label>
+        <code class="safety" id="bob-safety">-</code>
+      </div>
+
+      <div class="chat" id="bob-chat"></div>
+
+      <form class="chat-form" id="bob-form">
+        <input type="text" id="bob-input" placeholder="Message as Bob" disabled>
+        <button type="submit" id="bob-send" disabled>Send</button>
+      </form>
+    </section>
+
+  </main>
+
 </body>
 </html>
