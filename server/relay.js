@@ -47,6 +47,11 @@ function forwardChat(msg, rawText) {
   sendTo(msg.to, msg);
 }
 
+function forwardKey(msg, rawText) {
+  log("key-exchange", `${msg.from} -> ${msg.to} (public key)`, rawText);
+  sendTo(msg.to, msg);
+}
+
 export function handleConnection(socket) {
   socket.on("message", (data) => {
     const rawText = data.toString();
@@ -60,6 +65,8 @@ export function handleConnection(socket) {
 
     if (msg.type === "register") {
       register(socket, msg.role);
+    } else if (msg.type === "key-exchange") {
+      forwardKey(msg, rawText);
     } else if (msg.type === "chat-message") {
       forwardChat(msg, rawText);
     }

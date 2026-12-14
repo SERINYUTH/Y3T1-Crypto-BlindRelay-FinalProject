@@ -1,19 +1,49 @@
+import {
+  generateKeyPair,
+  exportPublicKey,
+  importPublicKey,
+  deriveSharedKey,
+  encrypt,
+  decrypt
+} from "./crypto.js";
+
+// Problem 2: tell us clearly if Web Crypto is missing
+if (!window.crypto || !window.crypto.subtle) {
+  alert("Web Crypto not available. Open this page at http://localhost:3000");
+}
+
 // Problem 7: one separate object per person
-const alice = { name: "alice", socket: null };
-const bob = { name: "bob", socket: null };
+const alice = {
+  name: "alice", other: "bob", socket: null,
+  privateKey: null, publicKeyB64: null, sharedKey: null
+};
+const bob = {
+  name: "bob", other: "alice", socket: null,
+  privateKey: null, publicKeyB64: null, sharedKey: null
+};
 const inspector = { name: "inspector", socket: null };
 
 const $ = (id) => document.getElementById(id);
 
-// works on localhost and on https sites later
 const wsProto = location.protocol === "https:" ? "wss" : "ws";
 const wsUrl = `${wsProto}://${location.host}`;
+
+// ---------- Problem 5: two separate message builders ----------
+// The encrypted one does not even take the text as input, so it can't leak it.
+
+function makePlainMessage(from, to, text) {
+  return { type: "chat-message", from, to, encrypted: false, plaintext: text };
+}
+
+function makeEncryptedMessage(from, to, iv, ciphertext) {
+  return { type: "chat-message", from, to, encrypted: true, iv, ciphertext };
+}
 
 // ---------- small UI helpers ----------
 
 function addChat(boxId, who, text) {
   const line = document.createElement("div");
-  line.textContent = `${who}: ${text}`; // textContent = safe, no HTML injection
+  line.textContent = `${who}: ${text}`;
   $(boxId).appendChild(line);
   $(boxId).scrollTop = $(boxId).scrollHeight;
 }
@@ -45,13 +75,51 @@ function enableChat(person) {
   setStatus(`${person.name}-status`, "Session ready", "ok");
 }
 
+// ---------- keys ----------
+
+// make this person's own key pair and show their public key
+async function generateKeys(person) {
+  const pair = await generateKeyPair();
+  person.privateKey = pair.privateKey;
+  person.publicKeyB64 = await exportPublicKey(pair.publicKey);
+  $(`${person.name}-pubkey`).textContent = person.publicKeyB64;
+}
+
+function sendPublicKey(person) {
+  person.socket.send(JSON.stringify({
+    type: "key-exchange",
+    from: person.name,
+    to: person.other,
+    publicKeyB64: person.publicKeyB64
+  }));
+}
+
 // ---------- receiving messages ----------
 
-function handleMessage(person, msg) {
+async function showIncomingChat(person, msg) {
+  let text;
+  if (msg.encrypted) {
+    try {
+      text = "🔒 " + await decrypt(person.sharedKey, msg.iv, msg.ciphertext);
+    } catch {
+      text = "⚠ INTEGRITY CHECK FAILED (message was changed)";
+    }
+  } else {
+    text = msg.plaintext;
+  }
+  addChat(`${person.name}-chat`, msg.from, text);
+}
+
+async function handleMessage(person, msg) {
   if (msg.type === "ready") {
+    setStatus(`${person.name}-status`, "Exchanging keys", "warn");
+    sendPublicKey(person);
+  } else if (msg.type === "key-exchange") {
+    const theirPublicKey = await importPublicKey(msg.publicKeyB64);
+    person.sharedKey = await deriveSharedKey(person.privateKey, theirPublicKey);
     enableChat(person);
   } else if (msg.type === "chat-message") {
-    addChat(`${person.name}-chat`, msg.from, msg.plaintext);
+    await showIncomingChat(person, msg);
   } else if (msg.type === "server-log") {
     addLog(msg);
   }
@@ -76,22 +144,25 @@ function connectPerson(person) {
 
 // ---------- sending messages ----------
 
-function setupChat(person, otherName) {
-  $(`${person.name}-form`).addEventListener("submit", (event) => {
-    event.preventDefault(); // stop the page from reloading
+function setupChat(person) {
+  $(`${person.name}-form`).addEventListener("submit", async (event) => {
+    event.preventDefault();
     const input = $(`${person.name}-input`);
     const text = input.value.trim();
     if (!text) return;
 
-    person.socket.send(JSON.stringify({
-      type: "chat-message",
-      from: person.name,
-      to: otherName,
-      encrypted: false,
-      plaintext: text
-    }));
+    const useE2ee = $("toggle-e2ee").checked;
+    let msg;
 
-    addChat(`${person.name}-chat`, "You", text);
+    if (useE2ee) {
+      const { iv, ciphertext } = await encrypt(person.sharedKey, text);
+      msg = makeEncryptedMessage(person.name, person.other, iv, ciphertext);
+    } else {
+      msg = makePlainMessage(person.name, person.other, text);
+    }
+
+    person.socket.send(JSON.stringify(msg));
+    addChat(`${person.name}-chat`, "You", (useE2ee ? "🔒 " : "") + text);
     input.value = "";
   });
 }
@@ -104,14 +175,16 @@ $("btn-start").addEventListener("click", async () => {
   setStatus("alice-status", "Connecting", "");
   setStatus("bob-status", "Connecting", "");
 
-  // inspector first, so it can see the log from the very beginning
+  // keys first, so they exist before any key arrives (Problem 6)
+  await generateKeys(alice);
+  await generateKeys(bob);
+
   await connectPerson(inspector);
   await connectPerson(alice);
   await connectPerson(bob);
 });
 
-// Reset = reload the page for now (we make it smarter later)
 $("btn-reset").addEventListener("click", () => location.reload());
 
-setupChat(alice, "bob");
-setupChat(bob, "alice");
+setupChat(alice);
+setupChat(bob);
