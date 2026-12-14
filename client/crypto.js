@@ -48,3 +48,69 @@ export async function importPublicKey(b64) {
     []                            // a public key needs no permissions
   );
 }
+
+// ---------- Shared key (ECDH + HKDF) ----------
+
+// Alice's private key + Bob's public key  ->  one AES-256 key.
+// Bob does the same with his private key + Alice's public key and gets the SAME key.
+export async function deriveSharedKey(myPrivateKey, theirPublicKey) {
+  // 1. ECDH gives a raw shared secret (32 bytes)
+  const secretBits = await crypto.subtle.deriveBits(
+    { name: "ECDH", public: theirPublicKey },
+    myPrivateKey,
+    256
+  );
+
+  // 2. load the raw secret as HKDF input material
+  const hkdfKey = await crypto.subtle.importKey(
+    "raw",
+    secretBits,
+    "HKDF",
+    false,
+    ["deriveKey"]
+  );
+
+  // 3. HKDF turns it into a proper AES-256-GCM key
+  return crypto.subtle.deriveKey(
+    {
+      name: "HKDF",
+      hash: "SHA-256",
+      salt: new Uint8Array(32),                         // fixed, fine for a demo
+      info: new TextEncoder().encode("blindrelay-v1")   // label for this app
+    },
+    hkdfKey,
+    { name: "AES-GCM", length: 256 },
+    false,                       // the AES key can't be exported either
+    ["encrypt", "decrypt"]
+  );
+}
+
+// ---------- AES-256-GCM ----------
+
+// text -> { iv, ciphertext } (both Base64 text, ready to send)
+export async function encrypt(aesKey, text) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));   // fresh IV every message
+  const data = new TextEncoder().encode(text);
+
+  const encrypted = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv: iv },
+    aesKey,
+    data
+  );
+
+  return {
+    iv: bytesToBase64(iv),
+    ciphertext: bytesToBase64(new Uint8Array(encrypted))
+  };
+}
+
+// { iv, ciphertext } -> text.  THROWS an error if anything was changed.
+export async function decrypt(aesKey, ivB64, ciphertextB64) {
+  const decrypted = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: base64ToBytes(ivB64) },
+    aesKey,
+    base64ToBytes(ciphertextB64)
+  );
+
+  return new TextDecoder().decode(decrypted);
+}
