@@ -120,10 +120,13 @@ async function handleMessage(person, msg) {
     enableChat(person);
   } else if (msg.type === "chat-message") {
     await showIncomingChat(person, msg);
+  } else if (msg.type === "tamper-state") {
+    $("btn-tamper").textContent = msg.armed ? "Tamper ARMED" : "Arm Tamper";
   } else if (msg.type === "server-log") {
     addLog(msg);
   }
 }
+
 
 // ---------- connecting ----------
 
@@ -187,4 +190,9 @@ $("btn-start").addEventListener("click", async () => {
 $("btn-reset").addEventListener("click", () => location.reload());
 
 setupChat(alice);
+$("btn-tamper").addEventListener("click", () => {
+  if (!inspector.socket) return; // session not started yet
+  inspector.socket.send(JSON.stringify({ type: "control", action: "arm-tamper" }));
+});
+
 setupChat(bob);
