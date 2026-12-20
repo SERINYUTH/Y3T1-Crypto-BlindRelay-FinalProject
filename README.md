@@ -27,8 +27,8 @@ BlindRelay is a 3-pane web app that makes encryption visible. Alice (sender) and
 ## Installation
 
 ```
-git clone <https://github.com/SERINYUTH/Y3T1-Crypto-BlindRelay-FinalProject.git>
-cd blindrelay
+git clone https://github.com/SERINYUTH/Y3T1-Crypto-BlindRelay-FinalProject.git
+cd Y3T1-Crypto-BlindRelay-FinalProject
 npm install
 ```
 
@@ -62,7 +62,9 @@ node server/test-safety.js
 ```
 blindrelay/
 ├── package.json
-├── docs/proposal.md
+├── docs/
+│   ├── proposal.md
+│   └── diagrams/         report diagrams (SVG/PNG + Mermaid sources)
 ├── server/
 │   ├── index.js          static file server + WebSocket server
 │   ├── relay.js          routes messages, MITM logic, packet log
