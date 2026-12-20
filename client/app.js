@@ -50,9 +50,15 @@ function addChat(boxId, who, text) {
   $(boxId).scrollTop = $(boxId).scrollHeight;
 }
 
+// attack events show in red so the audience can spot them
+const ALERT_EVENTS = ["MITM", "TAMPER", "BUG", "ERROR"];
+
 function addLog(entry) {
   const line = document.createElement("div");
   line.textContent = `[${entry.timestamp}] #${entry.id} ${entry.event}: ${entry.summary}`;
+  if (ALERT_EVENTS.includes(entry.event)) {
+    line.style.color = "#ef4444";
+  }
   $("packet-log").appendChild(line);
 
   if (entry.rawPayload) {
@@ -64,6 +70,7 @@ function addLog(entry) {
   }
   $("packet-log").scrollTop = $("packet-log").scrollHeight;
 }
+
 
 function setStatus(id, text, cssClass) {
   const el = $(id);
@@ -191,8 +198,11 @@ function setupChat(person) {
 // ---------- buttons ----------
 
 $("btn-start").addEventListener("click", async () => {
+  const mitmOn = $("toggle-mitm").checked;
+
   $("btn-start").disabled = true;
-  setStatus("relay-status", "Running", "warn");
+  $("toggle-mitm").disabled = true; // MITM can't change once the session starts
+  setStatus("relay-status", mitmOn ? "MITM ACTIVE" : "Running", mitmOn ? "bad" : "warn");
   setStatus("alice-status", "Connecting", "");
   setStatus("bob-status", "Connecting", "");
 
@@ -201,9 +211,18 @@ $("btn-start").addEventListener("click", async () => {
   await generateKeys(bob);
 
   await connectPerson(inspector);
+
+  // tell the relay about MITM BEFORE Alice and Bob connect
+  inspector.socket.send(JSON.stringify({
+    type: "control",
+    action: "set-mitm",
+    value: mitmOn
+  }));
+
   await connectPerson(alice);
   await connectPerson(bob);
 });
+
 
 $("btn-reset").addEventListener("click", () => location.reload());
 
