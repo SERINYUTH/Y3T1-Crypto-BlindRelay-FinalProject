@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="820" viewBox="0 0 1680 820" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/>
+    </marker>
+    <marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 0 L 0 5 L 10 10 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1680" height="820" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="840" y="44" text-anchor="middle" font-size="27" font-weight="700" fill="#111827">BlindRelay — Three-Pane System Architecture</text>
+
+  <!-- ================= ALICE COLUMN ================= -->
+  <rect x="40" y="66" width="400" height="660" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+  <rect x="182" y="84" width="116" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="240" y="100.5" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1" fill="#1D4ED8">LEFT PANE</text>
+  <text x="240" y="134" text-anchor="middle" font-size="24" font-weight="700" fill="#1E3A8A">Alice (Trusted)</text>
+  <text x="240" y="157" text-anchor="middle" font-size="14" fill="#3B82F6">Browser Client</text>
+  <line x1="64" y1="174" x2="416" y2="174" stroke="#93C5FD" stroke-width="1.5"/>
+
+  <!-- Alice UI & Chat View -->
+  <rect x="70" y="196" width="340" height="104" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="240" y="230" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">UI &amp; Chat View</text>
+  <text x="240" y="250" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/app.js</text>
+  <text x="240" y="276" text-anchor="middle" font-size="12.5" fill="#4B5563">types and reads plaintext messages</text>
+
+  <!-- Alice Web Crypto Engine -->
+  <rect x="70" y="350" width="340" height="122" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="240" y="384" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">Web Crypto Engine</text>
+  <text x="240" y="404" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/crypto.js</text>
+  <text x="240" y="433" text-anchor="middle" font-size="13.5" fill="#1F2937">ECDH P-256 • HKDF • AES-256-GCM</text>
+
+  <!-- Alice Safety Number -->
+  <rect x="70" y="548" width="340" height="118" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+  <text x="240" y="580" text-anchor="middle" font-size="18" font-weight="700" fill="#14532D">Safety Number</text>
+  <text x="240" y="600" text-anchor="middle" font-size="12.5" fill="#166534">SHA-256 public-key fingerprint</text>
+  <rect x="195" y="612" width="90" height="27" rx="13.5" fill="#16A34A"/>
+  <text x="240" y="630" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">✓ Verify</text>
+
+  <!-- Alice arrows -->
+  <line x1="240" y1="302" x2="240" y2="345" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
+  <rect x="170" y="314" width="140" height="18" fill="#EFF6FF"/>
+  <text x="240" y="327.5" text-anchor="middle" font-size="12.5" fill="#1E40AF">Encrypt / Decrypt</text>
+
+  <line x1="240" y1="474" x2="240" y2="543" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
+  <rect x="170" y="499" width="140" height="18" fill="#EFF6FF"/>
+  <text x="240" y="512.5" text-anchor="middle" font-size="12.5" fill="#1E40AF">Hash Public Keys</text>
+
+  <!-- ================= RELAY COLUMN ================= -->
+  <rect x="640" y="66" width="400" height="660" rx="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+  <rect x="782" y="84" width="116" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="840" y="100.5" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1" fill="#B91C1C">CENTER PANE</text>
+  <text x="840" y="134" text-anchor="middle" font-size="24" font-weight="700" fill="#991B1B">Untrusted Relay Server</text>
+  <text x="840" y="157" text-anchor="middle" font-size="14" fill="#DC2626">Node.js • port 3000</text>
+  <line x1="664" y1="174" x2="1016" y2="174" stroke="#FCA5A5" stroke-width="1.5"/>
+
+  <!-- WebSocket Server -->
+  <rect x="670" y="196" width="340" height="88" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="840" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#7F1D1D">WebSocket Server</text>
+  <text x="840" y="252" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">server/index.js • port 3000</text>
+
+  <!-- Message Router -->
+  <rect x="670" y="330" width="340" height="88" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="840" y="360" text-anchor="middle" font-size="18" font-weight="700" fill="#7F1D1D">Message Router</text>
+  <text x="840" y="380" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">server/relay.js</text>
+  <text x="840" y="399" text-anchor="middle" font-size="12.5" fill="#4B5563">routes packets left ↔ right</text>
+
+  <!-- Attack Toggles -->
+  <rect x="670" y="464" width="340" height="88" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="840" y="494" text-anchor="middle" font-size="18" font-weight="700" fill="#7F1D1D">Attack Toggles</text>
+  <text x="840" y="513" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">server/attacks.js</text>
+  <text x="840" y="532" text-anchor="middle" font-size="12.5" fill="#4B5563">E2EE Off/On • MITM • Tamper</text>
+
+  <!-- Packet Inspector Log -->
+  <rect x="670" y="598" width="340" height="100" rx="12" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.8"/>
+  <text x="840" y="634" text-anchor="middle" font-size="18" font-weight="700" fill="#374151">Packet Inspector Log</text>
+  <text x="840" y="655" text-anchor="middle" font-size="12.5" fill="#4B5563">displays raw wire JSON only</text>
+
+  <!-- Relay arrows -->
+  <line x1="840" y1="286" x2="840" y2="325" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
+  <rect x="792" y="296" width="96" height="18" fill="#FEF2F2"/>
+  <text x="840" y="309.5" text-anchor="middle" font-size="12.5" fill="#7F1D1D">JSON frames</text>
+
+  <line x1="840" y1="420" x2="840" y2="459" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
+  <rect x="784" y="430" width="112" height="18" fill="#FEF2F2"/>
+  <text x="840" y="443.5" text-anchor="middle" font-size="12.5" fill="#7F1D1D">Attack controls</text>
+
+  <line x1="840" y1="554" x2="840" y2="593" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
+  <rect x="762" y="564" width="156" height="18" fill="#FEF2F2"/>
+  <text x="840" y="577.5" text-anchor="middle" font-size="12.5" fill="#7F1D1D">Mirror Wire Payload</text>
+
+  <!-- ================= BOB COLUMN ================= -->
+  <rect x="1240" y="66" width="400" height="660" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+  <rect x="1382" y="84" width="116" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="1440" y="100.5" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1" fill="#1D4ED8">RIGHT PANE</text>
+  <text x="1440" y="134" text-anchor="middle" font-size="24" font-weight="700" fill="#1E3A8A">Bob (Trusted)</text>
+  <text x="1440" y="157" text-anchor="middle" font-size="14" fill="#3B82F6">Browser Client</text>
+  <line x1="1264" y1="174" x2="1616" y2="174" stroke="#93C5FD" stroke-width="1.5"/>
+
+  <!-- Bob UI & Chat View -->
+  <rect x="1270" y="196" width="340" height="104" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="1440" y="230" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">UI &amp; Chat View</text>
+  <text x="1440" y="250" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/app.js</text>
+  <text x="1440" y="276" text-anchor="middle" font-size="12.5" fill="#4B5563">types and reads plaintext messages</text>
+
+  <!-- Bob Web Crypto Engine -->
+  <rect x="1270" y="350" width="340" height="122" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="1440" y="384" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">Web Crypto Engine</text>
+  <text x="1440" y="404" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/crypto.js</text>
+  <text x="1440" y="433" text-anchor="middle" font-size="13.5" fill="#1F2937">ECDH P-256 • HKDF • AES-256-GCM</text>
+
+  <!-- Bob Safety Number -->
+  <rect x="1270" y="548" width="340" height="118" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+  <text x="1440" y="580" text-anchor="middle" font-size="18" font-weight="700" fill="#14532D">Safety Number</text>
+  <text x="1440" y="600" text-anchor="middle" font-size="12.5" fill="#166534">SHA-256 public-key fingerprint</text>
+  <rect x="1395" y="612" width="90" height="27" rx="13.5" fill="#16A34A"/>
+  <text x="1440" y="630" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">✓ Verify</text>
+
+  <!-- Bob arrows -->
+  <line x1="1440" y1="302" x2="1440" y2="345" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
+  <rect x="1370" y="314" width="140" height="18" fill="#EFF6FF"/>
+  <text x="1440" y="327.5" text-anchor="middle" font-size="12.5" fill="#1E40AF">Encrypt / Decrypt</text>
+
+  <line x1="1440" y1="474" x2="1440" y2="543" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
+  <rect x="1370" y="499" width="140" height="18" fill="#EFF6FF"/>
+  <text x="1440" y="512.5" text-anchor="middle" font-size="12.5" fill="#1E40AF">Hash Public Keys</text>
+
+  <!-- ================= NETWORK BOUNDARY ARROWS ================= -->
+  <!-- Alice <-> Relay -->
+  <text x="530" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2937">WebSocket JSON</text>
+  <text x="530" y="398" text-anchor="middle" font-size="11.5" fill="#4B5563">(Public Keys, IV, Ciphertext)</text>
+  <line x1="452" y1="412" x2="628" y2="412" stroke="#374151" stroke-width="2.4" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+
+  <!-- Relay <-> Bob -->
+  <text x="1130" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2937">WebSocket JSON</text>
+  <text x="1130" y="398" text-anchor="middle" font-size="11.5" fill="#4B5563">(Public Keys, IV, Ciphertext)</text>
+  <line x1="1052" y1="412" x2="1228" y2="412" stroke="#374151" stroke-width="2.4" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+
+  <!-- Footer caption -->
+  <line x1="40" y1="754" x2="1640" y2="754" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="840" y="788" text-anchor="middle" font-size="15" font-weight="600" fill="#374151">Private keys stay in Blue zones. Only ciphertext and public keys cross the Red zone.</text>
+</svg>

@@ -27,7 +27,7 @@ BlindRelay is a 3-pane web app that makes encryption visible. Alice (sender) and
 ## Installation
 
 ```
-git clone <your-repo-url>
+git clone <https://github.com/SERINYUTH/Y3T1-Crypto-BlindRelay-FinalProject.git>
 cd blindrelay
 npm install
 ```
