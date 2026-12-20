@@ -114,3 +114,16 @@ export async function decrypt(aesKey, ivB64, ciphertextB64) {
 
   return new TextDecoder().decode(decrypted);
 }
+
+// ---------- Safety Number ----------
+
+// Fingerprint of both public keys. Alice's key ALWAYS goes first (Problem 1),
+// so both sides get the same number when nobody tampered with the keys.
+export async function safetyNumber(alicePubB64, bobPubB64) {
+  const data = new TextEncoder().encode(alicePubB64 + bobPubB64);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  const hex = [...new Uint8Array(hash)]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+  return hex.slice(0, 16).match(/.{4}/g).join(" ");   // "9f2c 41ab 77d0 e3a1"
+}
