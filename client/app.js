@@ -4,8 +4,10 @@ import {
   importPublicKey,
   deriveSharedKey,
   encrypt,
-  decrypt
+  decrypt,
+  safetyNumber
 } from "./crypto.js";
+
 
 // Problem 2: tell us clearly if Web Crypto is missing
 if (!window.crypto || !window.crypto.subtle) {
@@ -110,6 +112,13 @@ async function showIncomingChat(person, msg) {
   addChat(`${person.name}-chat`, msg.from, text);
 }
 
+// Verify button turns on once both people have a Safety Number
+function enableVerifyIfReady() {
+  if (alice.safetyNumber && bob.safetyNumber) {
+    $("btn-verify").disabled = false;
+  }
+}
+
 async function handleMessage(person, msg) {
   if (msg.type === "ready") {
     setStatus(`${person.name}-status`, "Exchanging keys", "warn");
@@ -117,7 +126,15 @@ async function handleMessage(person, msg) {
   } else if (msg.type === "key-exchange") {
     const theirPublicKey = await importPublicKey(msg.publicKeyB64);
     person.sharedKey = await deriveSharedKey(person.privateKey, theirPublicKey);
+
+    // Safety Number: Alice's key first, always (Problem 1)
+    const alicePub = person.name === "alice" ? person.publicKeyB64 : msg.publicKeyB64;
+    const bobPub = person.name === "alice" ? msg.publicKeyB64 : person.publicKeyB64;
+    person.safetyNumber = await safetyNumber(alicePub, bobPub);
+    $(`${person.name}-safety`).textContent = person.safetyNumber;
+
     enableChat(person);
+    enableVerifyIfReady();
   } else if (msg.type === "chat-message") {
     await showIncomingChat(person, msg);
   } else if (msg.type === "tamper-state") {
@@ -126,6 +143,7 @@ async function handleMessage(person, msg) {
     addLog(msg);
   }
 }
+
 
 
 // ---------- connecting ----------
@@ -196,3 +214,18 @@ $("btn-tamper").addEventListener("click", () => {
 });
 
 setupChat(bob);
+
+// Verify = the "phone call": compare the two numbers outside the relay
+$("btn-verify").addEventListener("click", () => {
+  const same = alice.safetyNumber === bob.safetyNumber;
+
+  for (const id of ["alice-safety", "bob-safety"]) {
+    $(id).classList.remove("match", "mismatch");
+    $(id).classList.add(same ? "match" : "mismatch");
+  }
+
+  const text = same ? "Verified ✔️" : "MISMATCH: keys were swapped!";
+  const color = same ? "ok" : "bad";
+  setStatus("alice-status", text, color);
+  setStatus("bob-status", text, color);
+});
