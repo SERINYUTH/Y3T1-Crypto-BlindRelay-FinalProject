@@ -40,6 +40,10 @@ npm start
 
 Open **http://localhost:3000** in your browser. (Use `localhost`: the Web Crypto API only works on localhost or HTTPS.)
 
+## Project Report
+
+[BlindRelay Final Report (PDF)](docs/BlindRelay_Report.pdf)
+
 ### Demo walkthrough
 
 1. **Plaintext:** leave E2EE unticked, press **Start Session**, send a message as Alice. The relay log shows the message in plain text.
@@ -64,6 +68,7 @@ blindrelay/
 ├── package.json
 ├── docs/
 │   ├── proposal.md
+│   ├── BlindRelay_Report.pdf   final project report
 │   └── diagrams/         report diagrams (SVG/PNG + Mermaid sources)
 ├── server/
 │   ├── index.js          static file server + WebSocket server
