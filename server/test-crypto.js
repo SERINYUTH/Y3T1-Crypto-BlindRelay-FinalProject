@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import {
   generateKeyPair,
   exportPublicKey,
@@ -15,22 +16,24 @@ const bobPub = await exportPublicKey(bob.publicKey);
 console.log("Alice public key:", alicePub);
 console.log("Bob public key:  ", bobPub);
 
-// 3. a P-256 public key should be 65 bytes
-console.log("Key length (expect 65):", base64ToBytes(alicePub).length);
+// 3. a P-256 raw public key should be 65 bytes
+assert.equal(base64ToBytes(alicePub).length, 65, "Alice's public key should be 65 bytes");
+assert.equal(base64ToBytes(bobPub).length, 65, "Bob's public key should be 65 bytes");
+console.log("Key length 65 bytes: OK");
 
-// 4. round trip: import the text back, export again, should be identical
+// 4. round trip: import the text back, export again, must be identical
 const alicePubAgain = await exportPublicKey(await importPublicKey(alicePub));
-console.log("Round trip OK:", alicePub === alicePubAgain);
+assert.equal(alicePubAgain, alicePub, "public key round trip failed");
+console.log("Round trip: OK");
 
 // 5. the private key must NOT be exportable
-try {
-  await crypto.subtle.exportKey("raw", alice.privateKey);
-  console.log("PROBLEM: private key was exportable!");
-} catch {
-  console.log("Private key is locked (good)");
-}
+await assert.rejects(
+  () => crypto.subtle.exportKey("raw", alice.privateKey),
+  "private key must not be exportable"
+);
+console.log("Private key is locked: OK");
 
-// 6. bonus: both sides compute the SAME shared secret
+// 6. both sides compute the SAME shared secret
 const aliceSecret = await crypto.subtle.deriveBits(
   { name: "ECDH", public: await importPublicKey(bobPub) },
   alice.privateKey,
@@ -41,5 +44,7 @@ const bobSecret = await crypto.subtle.deriveBits(
   bob.privateKey,
   256
 );
-const same = Buffer.from(aliceSecret).equals(Buffer.from(bobSecret));
-console.log("Alice and Bob got the same secret:", same);
+assert.ok(Buffer.from(aliceSecret).equals(Buffer.from(bobSecret)), "ECDH secrets differ");
+console.log("Alice and Bob compute the same secret: OK");
+
+console.log("\nAll crypto tests passed ✔");

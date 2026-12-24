@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import {
   generateKeyPair,
   importPublicKey,
@@ -21,34 +22,46 @@ const bobKey = await deriveSharedKey(bob.privateKey, alicePub);
 // Test 1: Alice encrypts, Bob decrypts
 const msg = await encrypt(aliceKey, "hello bob!");
 console.log("Ciphertext:", msg.ciphertext);
-console.log("Test 1 - Bob reads:", await decrypt(bobKey, msg.iv, msg.ciphertext));
+assert.equal(await decrypt(bobKey, msg.iv, msg.ciphertext), "hello bob!");
+console.log("Test 1 - Bob reads Alice's message: OK");
 
 // Test 2: same text twice gives different output (fresh IV)
 const a = await encrypt(aliceKey, "same text");
 const b = await encrypt(aliceKey, "same text");
-console.log("Test 2 - different IV:", a.iv !== b.iv);
-console.log("Test 2 - different ciphertext:", a.ciphertext !== b.ciphertext);
+assert.notEqual(a.iv, b.iv, "IV was reused");
+assert.notEqual(a.ciphertext, b.ciphertext, "ciphertext repeated");
+console.log("Test 2 - fresh IV and ciphertext per message: OK");
 
 // Test 3: flip one byte -> decrypt must FAIL
 const bytes = base64ToBytes(msg.ciphertext);
-bytes[0] = bytes[0] ^ 1;
-try {
-  await decrypt(bobKey, msg.iv, bytesToBase64(bytes));
-  console.log("Test 3 - PROBLEM: tampering was NOT detected!");
-} catch {
-  console.log("Test 3 - tampering detected (good)");
-}
+bytes[0] ^= 1;
+await assert.rejects(
+  () => decrypt(bobKey, msg.iv, bytesToBase64(bytes)),
+  "tampered ciphertext was accepted"
+);
+console.log("Test 3 - ciphertext tampering detected: OK");
+
+// Test 3b: flip one byte of the IV -> decrypt must FAIL
+const ivBytes = base64ToBytes(msg.iv);
+ivBytes[0] ^= 1;
+await assert.rejects(
+  () => decrypt(bobKey, bytesToBase64(ivBytes), msg.ciphertext),
+  "tampered IV was accepted"
+);
+console.log("Test 3b - IV tampering detected: OK");
 
 // Test 4: wrong key must FAIL (this is what the relay has without MITM)
 const eve = await generateKeyPair();
 const eveKey = await deriveSharedKey(eve.privateKey, alicePub);
-try {
-  await decrypt(eveKey, msg.iv, msg.ciphertext);
-  console.log("Test 4 - PROBLEM: wrong key could decrypt!");
-} catch {
-  console.log("Test 4 - wrong key rejected (good)");
-}
+await assert.rejects(
+  () => decrypt(eveKey, msg.iv, msg.ciphertext),
+  "wrong key could decrypt"
+);
+console.log("Test 4 - wrong key rejected: OK");
 
 // Test 5: ciphertext = text bytes + 16 byte tag
 const lenText = new TextEncoder().encode("hello bob!").length;
-console.log("Test 5 - length is text + 16:", base64ToBytes(msg.ciphertext).length === lenText + 16);
+assert.equal(base64ToBytes(msg.ciphertext).length, lenText + 16, "unexpected ciphertext length");
+console.log("Test 5 - ciphertext is plaintext + 16 byte tag: OK");
+
+console.log("\nAll AES-GCM tests passed ✔");

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlindRelay · Relay &amp; Attacker View</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="relay-body">
+  <header class="relay-top">
+    <div class="brand">
+      <span class="brand-dot danger"></span>
+      BlindRelay
+      <span class="role-chip role-chip-danger">Untrusted Relay</span>
+    </div>
+    <div class="relay-top-right">
+      <div class="conn-badges">
+        <span class="conn-badge" id="badge-alice"><i></i>Alice</span>
+        <span class="conn-badge" id="badge-bob"><i></i>Bob</span>
+        <span class="conn-badge live"><i></i>Relay live</span>
+      </div>
+      <button id="btn-guide" class="btn btn-primary">▶ Guided Demo</button>
+      <button id="btn-reset" class="btn btn-ghost">New Session</button>
+      <a class="btn btn-ghost" href="/">Launcher</a>
+    </div>
+  </header>
+
+  <main class="relay-grid">
+    <div class="relay-left">
+      <section id="guide-panel" class="guide-panel" hidden>
+      <div class="guide-progress">
+        <span id="guide-counter">Step 1 of 7</span>
+        <div class="guide-dots" id="guide-dots"></div>
+      </div>
+      <div class="guide-copy">
+        <h2 id="guide-title"></h2>
+        <p id="guide-text"></p>
+        <p id="guide-hint" class="guide-hint"></p>
+      </div>
+      <div class="guide-actions" id="guide-actions"></div>
+      <div class="guide-nav">
+        <button id="guide-prev" class="btn btn-ghost">← Back</button>
+        <button id="guide-next" class="btn btn-primary">Next →</button>
+        <button id="guide-exit" class="btn btn-ghost">Exit guide</button>
+      </div>
+      </section>
+
+      <section class="card flow-card">
+        <div class="card-head">
+          <h2>Live data flow</h2>
+          <span class="hint" id="pace-hint">Slow · 800 ms travel + 600 ms processing per hop</span>
+        </div>
+
+        <div class="topology">
+          <div class="node node-a" id="node-alice">
+            <span class="node-icon">🖥️</span>
+            <span class="node-copy"><strong>Alice</strong><small>Device A · /alice</small></span>
+          </div>
+          <div class="node node-relay" id="node-relay">
+            <span class="node-icon">🛰️</span>
+            <span class="node-copy"><strong>Relay</strong><small>Untrusted</small></span>
+          </div>
+          <div class="node node-b" id="node-bob">
+            <span class="node-icon">🖥️</span>
+            <span class="node-copy"><strong>Bob</strong><small>Device B · /bob</small></span>
+          </div>
+        </div>
+
+        <div class="lanes">
+          <div class="lane">
+            <div class="lane-head"><span class="lane-name">Alice → Bob</span><span class="lane-dir">A → R → B</span></div>
+            <div class="lane-track" id="track-ab"><div class="relay-zone"></div></div>
+          </div>
+          <div class="lane">
+            <div class="lane-head"><span class="lane-name">Bob → Alice</span><span class="lane-dir">B → R → A</span></div>
+            <div class="lane-track" id="track-ba"><div class="relay-zone"></div></div>
+          </div>
+        </div>
+
+        <div class="flow-legend">
+          <span><i class="dot dot-plain"></i> plaintext</span>
+          <span><i class="dot dot-cipher"></i> ciphertext</span>
+          <span><i class="dot dot-key"></i> public key</span>
+          <span><i class="dot dot-mitm"></i> MITM</span>
+          <span><i class="dot dot-tamper"></i> tamper</span>
+        </div>
+      </section>
+
+      <section class="card mitm-card">
+        <div class="card-head">
+          <h2>MITM view</h2>
+          <span id="mitm-badge" class="badge off">OFF</span>
+        </div>
+        <div id="mitm-body" class="mitm-body"></div>
+      </section>
+
+      <section class="card control-card">
+        <div class="card-head">
+          <h2>Attack controls</h2>
+          <span class="hint">E2EE is toggled on each device tab</span>
+        </div>
+        <div class="control-grid">
+          <div class="control-item">
+            <label class="switch-row">
+              <span class="switch">
+                <input type="checkbox" id="toggle-mitm">
+                <span class="slider"></span>
+              </span>
+              <span class="control-copy">
+                <strong>Simulate MITM</strong>
+                <small>Swap public keys during the handshake. Locks once the session starts.</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="control-item tamper-item">
+            <div class="tamper-row">
+              <button id="btn-tamper" class="btn btn-danger-outline">Arm Tamper</button>
+              <input type="text" id="tamper-text" class="text-input" maxlength="120" placeholder="Replace with… (optional)" autocomplete="off">
+            </div>
+            <small>One-shot intercept: the next readable message is edited, then forwarded. E2EE on + MITM on → edited text is re-encrypted with a valid tag. Without MITM the relay can only flip ciphertext bits (GCM rejects it).</small>
+          </div>
+
+          <div class="control-item pace-item">
+            <span class="control-copy">
+              <strong>Wire speed</strong>
+              <small>How slowly packets travel through the visualizer.</small>
+            </span>
+            <div class="pace-buttons" id="pace-buttons">
+              <button class="btn btn-chip" data-pace="slow">Slow</button>
+              <button class="btn btn-chip" data-pace="normal">Normal</button>
+              <button class="btn btn-chip" data-pace="fast">Fast</button>
+              <button class="btn btn-chip" data-pace="instant">Instant</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="card log-card">
+      <div class="card-head">
+        <h2>Packet log — what the relay sees</h2>
+        <span class="log-count" id="log-count">0 events</span>
+      </div>
+      <div class="packet-log" id="packet-log" aria-live="polite"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="relay-ui.js"></script>
+</body>
+</html>

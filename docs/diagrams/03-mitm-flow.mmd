@@ -1,36 +1,38 @@
 sequenceDiagram
   autonumber
-  participant I as Inspector - Center Pane
-  participant A as Alice Browser
-  participant R as Relay - MITM Attacker
-  participant B as Bob Browser
+  participant V as Relay / Attacker View /relay
+  participant A as Alice Tab /alice (Device A)
+  participant R as Node.js Relay (MITM Attacker)
+  participant B as Bob Tab /bob (Device B)
 
-  I->>R: control set-mitm=true before session starts
+  Note over V,R: Operator enables Simulate MITM (or Guided Demo step 6) before devices join
+  V->>R: control set-mitm=true
   Note over R: Generate fake ECDH P-256 key pairs:<br/>fakeAlice shown to Bob, fakeBob shown to Alice
 
-  A->>R: register role=alice
-  B->>R: register role=bob
+  A->>R: register role=alice (Join Session)
+  B->>R: register role=bob (Join Session)
   R-->>A: ready
   R-->>B: ready
 
   A->>R: key-exchange - Alice REAL public key
-  Note over R: keyWithAlice = ECDH of fakeBob private + Alice real public
+  Note over R: keyWithAlice = ECDH(fakeBob private, Alice real public)<br/>aliceSafety = SHA-256(aliceRealPub || fakeBobPub)
   R->>B: key-exchange - fakeAlice public key
   B->>R: key-exchange - Bob REAL public key
-  Note over R: keyWithBob = ECDH of fakeAlice private + Bob real public
+  Note over R: keyWithBob = ECDH(fakeAlice private, Bob real public)<br/>bobSafety = SHA-256(fakeAlicePub || bobRealPub)
   R->>A: key-exchange - fakeBob public key
 
-  Note over A: shared key = ECDH of Alice private + fakeBob public<br/>which equals keyWithAlice
-  Note over B: shared key = ECDH of Bob private + fakeAlice public<br/>which equals keyWithBob
+  Note over V: MITM panel shows real vs fake keys for both sides,<br/>two independent shared keys, and both Safety Numbers
+  Note over A: shared key = ECDH(Alice private, fakeBob public) = keyWithAlice
+  Note over B: shared key = ECDH(Bob private, fakeAlice public) = keyWithBob
   Note over A,B: Alice and Bob no longer share a key with each other
 
   Note over A,B: Safety Numbers diverge
-  Note over A: SHA-256 of aliceRealPub + fakeBobPub
-  Note over B: SHA-256 of fakeAlicePub + bobRealPub
+  Note over A: Alice computes SHA-256(aliceRealPub || fakeBobPub)
+  Note over B: Bob computes SHA-256(fakeAlicePub || bobRealPub)
   Note over A,B: Verify button shows MISMATCH - key swap exposed
 
   Note over A,B: Encrypted message in transit
   A->>R: chat-message - iv, ciphertext under keyWithAlice
-  Note over R: Decrypt with keyWithAlice, read plaintext<br/>Re-encrypt with keyWithBob using fresh IV
+  Note over R: decrypt with keyWithAlice, read plaintext in log<br/>Optional Arm Tamper + replacement text: relay edits plaintext<br/>then re-encrypts with keyWithBob using fresh IV and VALID GCM tag
   R->>B: chat-message - new iv, ciphertext under keyWithBob
-  Note over B: Decrypt with keyWithBob - reads message normally
+  Note over B: decrypt with keyWithBob - reads message normally<br/>If edited under MITM, Bob sees changed text with NO integrity warning<br/>Only Safety Number verification exposes the relay

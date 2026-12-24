@@ -3,88 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BlindRelay</title>
+  <title>BlindRelay · Launcher</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="launcher-body">
+  <main class="launcher">
+    <header class="launcher-head">
+      <div class="brand-mark">BR</div>
+      <p class="eyebrow">Cryptography · Final Project Demo</p>
+      <h1>BlindRelay</h1>
+      <p class="tagline">
+        End-to-end encryption you can watch. Open each role in its own tab —
+        the two devices hold their own keys, while the untrusted relay only
+        routes traffic and tries to break it.
+      </p>
+    </header>
 
-  <!-- TOP BAR: session controls -->
-  <header class="topbar">
-    <h1>BlindRelay</h1>
-    <div class="topbar-buttons">
-      <button id="btn-start">Start Session</button>
-      <button id="btn-verify" disabled>Verify Safety Numbers</button>
-      <button id="btn-reset">Reset</button>
-    </div>
-  </header>
+    <section class="launcher-cards">
+      <a class="role-card relay-card" href="/relay" target="_blank" rel="noopener">
+        <span class="card-step">1</span>
+        <span class="card-icon">🛰️</span>
+        <span class="card-title">Relay &amp; Attacker View</span>
+        <span class="card-copy">
+          Watch packets travel in slow motion, read the wire log, and control
+          the MITM and tamper attacks. Open this one first.
+        </span>
+        <span class="card-link">/relay ↗</span>
+      </a>
 
-  <!-- THREE PANES -->
-  <main class="panes">
+      <a class="role-card alice-card" href="/alice" target="_blank" rel="noopener">
+        <span class="card-step">2</span>
+        <span class="card-icon">🖥️</span>
+        <span class="card-title">Device A — Alice</span>
+        <span class="card-copy">
+          Alice's own browser tab. Generates her ECDH key pair and encrypts
+          messages locally, with an E2EE toggle for the demo.
+        </span>
+        <span class="card-link">/alice ↗</span>
+      </a>
 
-    <!-- LEFT: ALICE -->
-    <section class="pane" id="pane-alice">
-      <h2>Alice <span class="role">Sender</span></h2>
-      <div class="status" id="alice-status">Waiting</div>
-
-      <div class="info">
-        <label>Public key</label>
-        <code id="alice-pubkey">-</code>
-        <label>Safety Number</label>
-        <code class="safety" id="alice-safety">-</code>
-      </div>
-
-      <div class="chat" id="alice-chat"></div>
-
-      <form class="chat-form" id="alice-form">
-        <input type="text" id="alice-input" placeholder="Message as Alice" disabled>
-        <button type="submit" id="alice-send" disabled>Send</button>
-      </form>
+      <a class="role-card bob-card" href="/bob" target="_blank" rel="noopener">
+        <span class="card-step">3</span>
+        <span class="card-icon">🖥️</span>
+        <span class="card-title">Device B — Bob</span>
+        <span class="card-copy">
+          Bob's own browser tab. Independently derives the shared key,
+          decrypts incoming messages, and checks Safety Numbers.
+        </span>
+        <span class="card-link">/bob ↗</span>
+      </a>
     </section>
 
-    <!-- MIDDLE: RELAY / ATTACKER -->
-    <section class="pane pane-relay" id="pane-relay">
-      <h2>Relay <span class="role">Untrusted</span></h2>
-      <div class="status" id="relay-status">Idle</div>
-
-      <div class="toggles">
-        <label class="toggle">
-          <input type="checkbox" id="toggle-e2ee">
-          <span>E2EE</span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="toggle-mitm">
-          <span>Simulate MITM</span>
-        </label>
-        <button id="btn-tamper" type="button">Arm Tamper</button>
-      </div>
-
-      <h3>What the relay sees</h3>
-      <div class="packet-log" id="packet-log"></div>
-    </section>
-
-    <!-- RIGHT: BOB -->
-    <section class="pane" id="pane-bob">
-      <h2>Bob <span class="role">Receiver</span></h2>
-      <div class="status" id="bob-status">Waiting</div>
-
-      <div class="info">
-        <label>Public key</label>
-        <code id="bob-pubkey">-</code>
-        <label>Safety Number</label>
-        <code class="safety" id="bob-safety">-</code>
-      </div>
-
-      <div class="chat" id="bob-chat"></div>
-
-      <form class="chat-form" id="bob-form">
-        <input type="text" id="bob-input" placeholder="Message as Bob" disabled>
-        <button type="submit" id="bob-send" disabled>Send</button>
-      </form>
-    </section>
-
+    <footer class="launcher-foot">
+      <p>
+        <strong>Tip:</strong> drag the three tabs into separate windows and arrange them
+        <em>Alice | Relay | Bob</em>. Then press <strong>▶ Guided Demo</strong> in the relay view.
+      </p>
+      <p class="muted small">
+        Web Crypto needs a secure context, so use <code>http://localhost:3000</code>.
+        Each device tab is an independent JS context — private keys never leave their tab.
+      </p>
+    </footer>
   </main>
-
-  <script type="module" src="app.js"></script>
-  
 </body>
 </html>

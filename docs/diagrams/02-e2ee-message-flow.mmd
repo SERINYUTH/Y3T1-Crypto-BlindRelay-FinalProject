@@ -1,31 +1,39 @@
 sequenceDiagram
   autonumber
-  participant A as Alice Browser
-  participant R as Untrusted Relay - port 3000
-  participant B as Bob Browser
+  participant L as Launcher /
+  participant A as Alice Tab /alice (Device A)
+  participant R as Relay Server + View /relay
+  participant B as Bob Tab /bob (Device B)
 
-  Note over A,B: 1. Session start and ECDH key exchange
-  A->>R: register role=alice
-  B->>R: register role=bob
+  Note over L,R: Each page opens in its own browser tab (separate JS context)
+
+  L->>R: open /relay
+  R->>R: register role=inspector
+  L->>A: open /alice
+  L->>B: open /bob
+
+  Note over A,B: 1. Session start and ECDH key exchange (clients press Join Session)
+  A->>R: register role=alice (after local key generation)
+  B->>R: register role=bob (after local key generation)
   R-->>A: ready
   R-->>B: ready
-  Note over A: Generate ephemeral ECDH P-256 key pair<br/>export public key, keep private key local
-  Note over B: Generate ephemeral ECDH P-256 key pair<br/>export public key, keep private key local
   A->>R: key-exchange - Alice public key
+  Note over R: paced delivery: transit delay + processing delay
+  R-->>A: trace: depart → at-relay → processed → depart-relay → delivered
   R->>B: key-exchange - Alice public key
   B->>R: key-exchange - Bob public key
   R->>A: key-exchange - Bob public key
-  Note over A: ECDH + HKDF SHA-256<br/>derive AES-256-GCM shared key
-  Note over B: ECDH + HKDF SHA-256<br/>derive AES-256-GCM shared key
-  Note over A,B: Both compute Safety Number = SHA-256 of Alice pub + Bob pub<br/>Compare out-of-band and press Verify - match
+  Note over A: ECDH + HKDF SHA-256 derive AES-256-GCM key
+  Note over B: ECDH + HKDF SHA-256 derive AES-256-GCM key
+  Note over A,B: Both compute Safety Number = SHA-256(alicePub || bobPub)<br/>Verify compares via simulated out-of-band channel (localStorage), never the relay
 
   Note over A,B: 2. Message transmission
 
   rect rgb(239, 246, 255)
     Note over A,B: E2EE ON - ciphertext only on the wire
-    Note over A: Fresh random 12-byte IV<br/>AES-256-GCM encrypt plaintext
+    Note over A: Fresh random 12-byte IV + AES-256-GCM encrypt
     A->>R: chat-message encrypted=true, iv, ciphertext
-    Note over R: Relay log shows only unreadable iv and ciphertext
+    Note over R: Relay log shows only unreadable IV and ciphertext<br/>animated token travels A → R → B at selected wire speed
     R->>B: chat-message encrypted=true, iv, ciphertext
     Note over B: Verify GCM authentication tag and decrypt locally
   end

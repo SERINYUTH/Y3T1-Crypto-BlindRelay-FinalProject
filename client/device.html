@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlindRelay · Device</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="device-body">
+  <header class="device-top">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      BlindRelay
+      <span class="role-chip" id="role-chip">Device</span>
+    </div>
+    <div class="device-actions">
+      <span class="status" id="conn-status">Not connected</span>
+      <button id="btn-leave" class="btn btn-ghost" hidden>Leave</button>
+      <a class="btn btn-ghost" href="/">Launcher</a>
+    </div>
+  </header>
+
+  <div id="guide-banner" class="guide-banner" hidden>
+    <span class="guide-badge">Guided demo</span>
+    <div class="guide-banner-text">
+      <strong id="guide-title"></strong>
+      <span id="guide-text"></span>
+    </div>
+  </div>
+
+  <main class="device-grid">
+    <section class="card chat-card">
+      <div class="chat-head">
+        <div>
+          <h1 id="device-name">Device</h1>
+          <p class="sub" id="device-sub">Loading…</p>
+        </div>
+      </div>
+
+      <div class="chat" id="chat" aria-live="polite">
+        <div class="empty-chat" id="chat-empty">
+          Press <strong>Join Session</strong> to generate keys and connect.
+        </div>
+      </div>
+
+      <form class="composer" id="chat-form">
+        <label class="switch" title="Toggle end-to-end encryption for outgoing messages">
+          <input type="checkbox" id="toggle-e2ee" checked disabled>
+          <span class="slider"></span>
+          <span class="switch-label">E2EE</span>
+        </label>
+        <input type="text" id="chat-input" placeholder="Type a message…" disabled autocomplete="off">
+        <button type="submit" id="btn-send" class="btn btn-primary" disabled>Send</button>
+      </form>
+      <p class="composer-hint" id="composer-hint">
+        E2EE on → message leaves this tab as AES-256-GCM ciphertext. E2EE off → plaintext on the wire.
+      </p>
+    </section>
+
+    <aside class="device-side">
+      <section class="card session-card">
+        <h2>Session</h2>
+        <button id="btn-join" class="btn btn-primary btn-full">Join Session</button>
+        <p class="muted small" id="join-hint">
+          Generates an ECDH P-256 key pair in this tab. The private key never leaves this page.
+        </p>
+        <dl class="kv">
+          <div><dt>Status</dt><dd id="side-status">Not connected</dd></div>
+          <div><dt>Shared key</dt><dd id="key-state">—</dd></div>
+          <div><dt>Peer</dt><dd id="peer-name">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="card key-card">
+        <h2>Keys &amp; Safety Number</h2>
+
+        <label class="field-label">Your public key</label>
+        <code class="key-box" id="my-pubkey">—</code>
+
+        <label class="field-label">Peer public key <span id="peer-key-tag" class="tag"></span></label>
+        <code class="key-box" id="peer-pubkey">—</code>
+
+        <label class="field-label">Your Safety Number</label>
+        <code class="safety" id="my-safety">— — — —</code>
+
+        <button id="btn-verify" class="btn btn-outline btn-full" disabled>Verify Safety Numbers</button>
+        <p id="verify-result" class="verify-result" hidden></p>
+        <p class="muted small">
+          Verification simulates an out-of-band phone call: it compares with the peer's
+          number over a local side channel, never through the relay.
+        </p>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="device.js"></script>
+</body>
+</html>

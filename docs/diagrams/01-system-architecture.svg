@@ -1,145 +1,160 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="820" viewBox="0 0 1680 820" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="900" viewBox="0 0 1680 900" font-family="DejaVu Sans, Arial, sans-serif">
   <defs>
-    <marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/>
     </marker>
-    <marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M 10 0 L 0 5 L 10 10 z" fill="#374151"/>
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="1680" height="820" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1680" height="900" fill="#FFFFFF"/>
 
   <!-- Title -->
-  <text x="840" y="44" text-anchor="middle" font-size="27" font-weight="700" fill="#111827">BlindRelay — Three-Pane System Architecture</text>
+  <text x="840" y="42" text-anchor="middle" font-size="27" font-weight="700" fill="#111827">BlindRelay — Multi-Tab System Architecture</text>
+  <text x="840" y="68" text-anchor="middle" font-size="14" fill="#6B7280">Launcher (/) opens three separate browser tabs on http://localhost:3000 — each tab is its own JS context</text>
 
-  <!-- ================= ALICE COLUMN ================= -->
-  <rect x="40" y="66" width="400" height="660" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
-  <rect x="182" y="84" width="116" height="24" rx="12" fill="#DBEAFE"/>
-  <text x="240" y="100.5" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1" fill="#1D4ED8">LEFT PANE</text>
-  <text x="240" y="134" text-anchor="middle" font-size="24" font-weight="700" fill="#1E3A8A">Alice (Trusted)</text>
-  <text x="240" y="157" text-anchor="middle" font-size="14" fill="#3B82F6">Browser Client</text>
-  <line x1="64" y1="174" x2="416" y2="174" stroke="#93C5FD" stroke-width="1.5"/>
+  <!-- Launcher strip -->
+  <rect x="40" y="88" width="1600" height="48" rx="12" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="64" y="117" font-size="14" font-weight="700" fill="#374151">Launcher page  /</text>
+  <rect x="228" y="100" width="110" height="24" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="283" y="116.5" text-anchor="middle" font-size="12" font-weight="700" fill="#991B1B">/relay  (tab 1)</text>
+  <rect x="352" y="100" width="110" height="24" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="407" y="116.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">/alice  (tab 2)</text>
+  <rect x="476" y="100" width="104" height="24" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.2"/>
+  <text x="528" y="116.5" text-anchor="middle" font-size="12" font-weight="700" fill="#115E59">/bob  (tab 3)</text>
+  <text x="1616" y="117" text-anchor="end" font-size="12.5" fill="#6B7280">Open in separate windows: Alice | Relay | Bob</text>
 
-  <!-- Alice UI & Chat View -->
-  <rect x="70" y="196" width="340" height="104" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
-  <text x="240" y="230" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">UI &amp; Chat View</text>
-  <text x="240" y="250" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/app.js</text>
-  <text x="240" y="276" text-anchor="middle" font-size="12.5" fill="#4B5563">types and reads plaintext messages</text>
+  <!-- ================= ALICE TAB ================= -->
+  <rect x="40" y="162" width="420" height="660" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+  <rect x="174" y="182" width="152" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="250" y="198.5" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1" fill="#1D4ED8">TAB 2 · DEVICE A</text>
+  <text x="250" y="234" text-anchor="middle" font-size="24" font-weight="700" fill="#1E3A8A">/alice — Alice (Trusted)</text>
+  <text x="250" y="257" text-anchor="middle" font-size="13.5" fill="#3B82F6">isolated browser tab · private key never leaves</text>
+  <line x1="68" y1="274" x2="432" y2="274" stroke="#93C5FD" stroke-width="1.5"/>
 
-  <!-- Alice Web Crypto Engine -->
-  <rect x="70" y="350" width="340" height="122" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
-  <text x="240" y="384" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">Web Crypto Engine</text>
-  <text x="240" y="404" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/crypto.js</text>
-  <text x="240" y="433" text-anchor="middle" font-size="13.5" fill="#1F2937">ECDH P-256 • HKDF • AES-256-GCM</text>
+  <!-- Alice UI -->
+  <rect x="68" y="296" width="364" height="112" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="250" y="326" text-anchor="middle" font-size="17" font-weight="700" fill="#1E3A8A">Device UI &amp; Chat View</text>
+  <text x="250" y="346" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/device.html · client/device.js</text>
+  <text x="250" y="370" text-anchor="middle" font-size="12.5" fill="#4B5563">Join Session → local key generation</text>
+  <text x="250" y="390" text-anchor="middle" font-size="12.5" fill="#4B5563">E2EE toggle • chat bubbles • guide banner</text>
+
+  <!-- Alice Web Crypto -->
+  <rect x="68" y="450" width="364" height="122" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="250" y="480" text-anchor="middle" font-size="17" font-weight="700" fill="#1E3A8A">Web Crypto Engine</text>
+  <text x="250" y="500" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/crypto.js</text>
+  <text x="250" y="526" text-anchor="middle" font-size="13" fill="#1F2937">ECDH P-256 • HKDF (SHA-256)</text>
+  <text x="250" y="548" text-anchor="middle" font-size="13" fill="#1F2937">AES-256-GCM • fresh random 12-byte IV</text>
 
   <!-- Alice Safety Number -->
-  <rect x="70" y="548" width="340" height="118" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
-  <text x="240" y="580" text-anchor="middle" font-size="18" font-weight="700" fill="#14532D">Safety Number</text>
-  <text x="240" y="600" text-anchor="middle" font-size="12.5" fill="#166534">SHA-256 public-key fingerprint</text>
-  <rect x="195" y="612" width="90" height="27" rx="13.5" fill="#16A34A"/>
-  <text x="240" y="630" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">✓ Verify</text>
+  <rect x="68" y="614" width="364" height="170" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+  <text x="250" y="644" text-anchor="middle" font-size="17" font-weight="700" fill="#14532D">Safety Number</text>
+  <text x="250" y="664" text-anchor="middle" font-size="12.5" fill="#166534">SHA-256(alicePub ‖ bobPub) → first 16 hex</text>
+  <text x="250" y="688" text-anchor="middle" font-size="12.5" fill="#166534">Verify = simulated out-of-band compare</text>
+  <text x="250" y="708" text-anchor="middle" font-size="12.5" fill="#166534">(local side channel, never through relay)</text>
+  <rect x="186" y="726" width="128" height="30" rx="15" fill="#16A34A"/>
+  <text x="250" y="746" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">✓ Verify</text>
 
-  <!-- Alice arrows -->
-  <line x1="240" y1="302" x2="240" y2="345" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
-  <rect x="170" y="314" width="140" height="18" fill="#EFF6FF"/>
-  <text x="240" y="327.5" text-anchor="middle" font-size="12.5" fill="#1E40AF">Encrypt / Decrypt</text>
+  <line x1="250" y1="408" x2="250" y2="445" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
+  <rect x="164" y="416" width="172" height="18" fill="#EFF6FF"/>
+  <text x="250" y="429.5" text-anchor="middle" font-size="12" fill="#1E40AF">encrypt / decrypt / derive</text>
+  <line x1="250" y1="572" x2="250" y2="609" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
+  <rect x="164" y="580" width="172" height="18" fill="#EFF6FF"/>
+  <text x="250" y="593.5" text-anchor="middle" font-size="12" fill="#1E40AF">hash both public keys</text>
 
-  <line x1="240" y1="474" x2="240" y2="543" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
-  <rect x="170" y="499" width="140" height="18" fill="#EFF6FF"/>
-  <text x="240" y="512.5" text-anchor="middle" font-size="12.5" fill="#1E40AF">Hash Public Keys</text>
+  <!-- ================= RELAY TAB ================= -->
+  <rect x="600" y="162" width="480" height="660" rx="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+  <rect x="762" y="182" width="156" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="840" y="198.5" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1" fill="#B91C1C">TAB 1 · /relay</text>
+  <text x="840" y="234" text-anchor="middle" font-size="24" font-weight="700" fill="#991B1B">Relay Server &amp; Attacker View</text>
+  <text x="840" y="257" text-anchor="middle" font-size="13.5" fill="#DC2626">Node.js :3000 • untrusted • WebSocket (ws)</text>
+  <line x1="628" y1="274" x2="1052" y2="274" stroke="#FCA5A5" stroke-width="1.5"/>
 
-  <!-- ================= RELAY COLUMN ================= -->
-  <rect x="640" y="66" width="400" height="660" rx="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
-  <rect x="782" y="84" width="116" height="24" rx="12" fill="#FEE2E2"/>
-  <text x="840" y="100.5" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1" fill="#B91C1C">CENTER PANE</text>
-  <text x="840" y="134" text-anchor="middle" font-size="24" font-weight="700" fill="#991B1B">Untrusted Relay Server</text>
-  <text x="840" y="157" text-anchor="middle" font-size="14" fill="#DC2626">Node.js • port 3000</text>
-  <line x1="664" y1="174" x2="1016" y2="174" stroke="#FCA5A5" stroke-width="1.5"/>
+  <rect x="628" y="294" width="424" height="104" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="840" y="322" text-anchor="middle" font-size="17" font-weight="700" fill="#7F1D1D">WebSocket Server &amp; Router</text>
+  <text x="840" y="342" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">server/index.js · server/relay.js</text>
+  <text x="840" y="364" text-anchor="middle" font-size="12.5" fill="#4B5563">routes JSON frames • per-lane paced delivery queues</text>
+  <text x="840" y="383" text-anchor="middle" font-size="12.5" fill="#4B5563">sends trace events for every hop and processing phase</text>
 
-  <!-- WebSocket Server -->
-  <rect x="670" y="196" width="340" height="88" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
-  <text x="840" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#7F1D1D">WebSocket Server</text>
-  <text x="840" y="252" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">server/index.js • port 3000</text>
+  <rect x="628" y="416" width="424" height="104" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="840" y="444" text-anchor="middle" font-size="17" font-weight="700" fill="#7F1D1D">Slow-Motion Data-Flow Visual</text>
+  <text x="840" y="464" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/relay-ui.js</text>
+  <text x="840" y="486" text-anchor="middle" font-size="12.5" fill="#4B5563">animated packet tokens: Alice → Relay → Bob and Bob → Alice</text>
+  <text x="840" y="505" text-anchor="middle" font-size="12.5" fill="#4B5563">depart → at-relay → processed → depart-relay → delivered</text>
 
-  <!-- Message Router -->
-  <rect x="670" y="330" width="340" height="88" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
-  <text x="840" y="360" text-anchor="middle" font-size="18" font-weight="700" fill="#7F1D1D">Message Router</text>
-  <text x="840" y="380" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">server/relay.js</text>
-  <text x="840" y="399" text-anchor="middle" font-size="12.5" fill="#4B5563">routes packets left ↔ right</text>
+  <rect x="628" y="538" width="424" height="104" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="840" y="566" text-anchor="middle" font-size="17" font-weight="700" fill="#7F1D1D">Attack Controls &amp; MITM View</text>
+  <text x="840" y="586" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">server/attacks.js · relay-ui.js</text>
+  <text x="840" y="608" text-anchor="middle" font-size="12.5" fill="#4B5563">Simulate MITM (key swap) • Arm Tamper + replacement text • wire speed</text>
+  <text x="840" y="627" text-anchor="middle" font-size="12.5" fill="#4B5563">MITM: edit plaintext → re-encrypt with valid tag; safety numbers diverge</text>
 
-  <!-- Attack Toggles -->
-  <rect x="670" y="464" width="340" height="88" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
-  <text x="840" y="494" text-anchor="middle" font-size="18" font-weight="700" fill="#7F1D1D">Attack Toggles</text>
-  <text x="840" y="513" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">server/attacks.js</text>
-  <text x="840" y="532" text-anchor="middle" font-size="12.5" fill="#4B5563">E2EE Off/On • MITM • Tamper</text>
+  <rect x="628" y="660" width="424" height="104" rx="12" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.8"/>
+  <text x="840" y="688" text-anchor="middle" font-size="17" font-weight="700" fill="#374151">Packet Log + Guided Demo</text>
+  <text x="840" y="708" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">7-step walkthrough drives both device tabs</text>
+  <text x="840" y="730" text-anchor="middle" font-size="12.5" fill="#4B5563">live event log: register, key-exchange, chat-message, MITM, TAMPER</text>
+  <text x="840" y="750" text-anchor="middle" font-size="12.5" fill="#4B5563">raw JSON wire payloads + step-by-step instructions</text>
 
-  <!-- Packet Inspector Log -->
-  <rect x="670" y="598" width="340" height="100" rx="12" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.8"/>
-  <text x="840" y="634" text-anchor="middle" font-size="18" font-weight="700" fill="#374151">Packet Inspector Log</text>
-  <text x="840" y="655" text-anchor="middle" font-size="12.5" fill="#4B5563">displays raw wire JSON only</text>
+  <!-- ================= BOB TAB ================= -->
+  <rect x="1220" y="162" width="420" height="660" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5"/>
+  <rect x="1354" y="182" width="152" height="24" rx="12" fill="#CCFBF1"/>
+  <text x="1430" y="198.5" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1" fill="#115E59">TAB 3 · DEVICE B</text>
+  <text x="1430" y="234" text-anchor="middle" font-size="24" font-weight="700" fill="#134E4A">/bob — Bob (Trusted)</text>
+  <text x="1430" y="257" text-anchor="middle" font-size="13.5" fill="#0D9488">isolated browser tab · private key never leaves</text>
+  <line x1="1248" y1="274" x2="1612" y2="274" stroke="#5EEAD4" stroke-width="1.5"/>
 
-  <!-- Relay arrows -->
-  <line x1="840" y1="286" x2="840" y2="325" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
-  <rect x="792" y="296" width="96" height="18" fill="#FEF2F2"/>
-  <text x="840" y="309.5" text-anchor="middle" font-size="12.5" fill="#7F1D1D">JSON frames</text>
+  <rect x="1248" y="296" width="364" height="112" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="1430" y="326" text-anchor="middle" font-size="17" font-weight="700" fill="#134E4A">Device UI &amp; Chat View</text>
+  <text x="1430" y="346" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/device.html · client/device.js</text>
+  <text x="1430" y="370" text-anchor="middle" font-size="12.5" fill="#4B5563">Join Session → local key generation</text>
+  <text x="1430" y="390" text-anchor="middle" font-size="12.5" fill="#4B5563">E2EE toggle • chat bubbles • guide banner</text>
 
-  <line x1="840" y1="420" x2="840" y2="459" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
-  <rect x="784" y="430" width="112" height="18" fill="#FEF2F2"/>
-  <text x="840" y="443.5" text-anchor="middle" font-size="12.5" fill="#7F1D1D">Attack controls</text>
+  <rect x="1248" y="450" width="364" height="122" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="1430" y="480" text-anchor="middle" font-size="17" font-weight="700" fill="#134E4A">Web Crypto Engine</text>
+  <text x="1430" y="500" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/crypto.js</text>
+  <text x="1430" y="526" text-anchor="middle" font-size="13" fill="#1F2937">ECDH P-256 • HKDF (SHA-256)</text>
+  <text x="1430" y="548" text-anchor="middle" font-size="13" fill="#1F2937">AES-256-GCM • fresh random 12-byte IV</text>
 
-  <line x1="840" y1="554" x2="840" y2="593" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
-  <rect x="762" y="564" width="156" height="18" fill="#FEF2F2"/>
-  <text x="840" y="577.5" text-anchor="middle" font-size="12.5" fill="#7F1D1D">Mirror Wire Payload</text>
+  <rect x="1248" y="614" width="364" height="170" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+  <text x="1430" y="644" text-anchor="middle" font-size="17" font-weight="700" fill="#14532D">Safety Number</text>
+  <text x="1430" y="664" text-anchor="middle" font-size="12.5" fill="#166534">SHA-256(alicePub ‖ bobPub) → first 16 hex</text>
+  <text x="1430" y="688" text-anchor="middle" font-size="12.5" fill="#166534">Verify = simulated out-of-band compare</text>
+  <text x="1430" y="708" text-anchor="middle" font-size="12.5" fill="#166534">(local side channel, never through relay)</text>
+  <rect x="1366" y="726" width="128" height="30" rx="15" fill="#16A34A"/>
+  <text x="1430" y="746" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">✓ Verify</text>
 
-  <!-- ================= BOB COLUMN ================= -->
-  <rect x="1240" y="66" width="400" height="660" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
-  <rect x="1382" y="84" width="116" height="24" rx="12" fill="#DBEAFE"/>
-  <text x="1440" y="100.5" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1" fill="#1D4ED8">RIGHT PANE</text>
-  <text x="1440" y="134" text-anchor="middle" font-size="24" font-weight="700" fill="#1E3A8A">Bob (Trusted)</text>
-  <text x="1440" y="157" text-anchor="middle" font-size="14" fill="#3B82F6">Browser Client</text>
-  <line x1="1264" y1="174" x2="1616" y2="174" stroke="#93C5FD" stroke-width="1.5"/>
+  <line x1="1430" y1="408" x2="1430" y2="445" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
+  <rect x="1344" y="416" width="172" height="18" fill="#F0FDFA"/>
+  <text x="1430" y="429.5" text-anchor="middle" font-size="12" fill="#0F766E">encrypt / decrypt / derive</text>
+  <line x1="1430" y1="572" x2="1430" y2="609" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
+  <rect x="1344" y="580" width="172" height="18" fill="#F0FDFA"/>
+  <text x="1430" y="593.5" text-anchor="middle" font-size="12" fill="#0F766E">hash both public keys</text>
 
-  <!-- Bob UI & Chat View -->
-  <rect x="1270" y="196" width="340" height="104" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
-  <text x="1440" y="230" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">UI &amp; Chat View</text>
-  <text x="1440" y="250" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/app.js</text>
-  <text x="1440" y="276" text-anchor="middle" font-size="12.5" fill="#4B5563">types and reads plaintext messages</text>
-
-  <!-- Bob Web Crypto Engine -->
-  <rect x="1270" y="350" width="340" height="122" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
-  <text x="1440" y="384" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">Web Crypto Engine</text>
-  <text x="1440" y="404" text-anchor="middle" font-size="12" fill="#6B7280" font-family="DejaVu Sans Mono, monospace">client/crypto.js</text>
-  <text x="1440" y="433" text-anchor="middle" font-size="13.5" fill="#1F2937">ECDH P-256 • HKDF • AES-256-GCM</text>
-
-  <!-- Bob Safety Number -->
-  <rect x="1270" y="548" width="340" height="118" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
-  <text x="1440" y="580" text-anchor="middle" font-size="18" font-weight="700" fill="#14532D">Safety Number</text>
-  <text x="1440" y="600" text-anchor="middle" font-size="12.5" fill="#166534">SHA-256 public-key fingerprint</text>
-  <rect x="1395" y="612" width="90" height="27" rx="13.5" fill="#16A34A"/>
-  <text x="1440" y="630" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">✓ Verify</text>
-
-  <!-- Bob arrows -->
-  <line x1="1440" y1="302" x2="1440" y2="345" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
-  <rect x="1370" y="314" width="140" height="18" fill="#EFF6FF"/>
-  <text x="1440" y="327.5" text-anchor="middle" font-size="12.5" fill="#1E40AF">Encrypt / Decrypt</text>
-
-  <line x1="1440" y1="474" x2="1440" y2="543" stroke="#374151" stroke-width="2.2" marker-end="url(#arrow-end)"/>
-  <rect x="1370" y="499" width="140" height="18" fill="#EFF6FF"/>
-  <text x="1440" y="512.5" text-anchor="middle" font-size="12.5" fill="#1E40AF">Hash Public Keys</text>
-
-  <!-- ================= NETWORK BOUNDARY ARROWS ================= -->
+  <!-- ================= LINKS ================= -->
   <!-- Alice <-> Relay -->
-  <text x="530" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2937">WebSocket JSON</text>
-  <text x="530" y="398" text-anchor="middle" font-size="11.5" fill="#4B5563">(Public Keys, IV, Ciphertext)</text>
-  <line x1="452" y1="412" x2="628" y2="412" stroke="#374151" stroke-width="2.4" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <line x1="460" y1="480" x2="595" y2="480" stroke="#374151" stroke-width="2.2" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="468" y="430" width="120" height="38" rx="8" fill="#FFFFFF"/>
+  <text x="528" y="446" text-anchor="middle" font-size="11.5" font-weight="700" fill="#374151">WebSocket JSON</text>
+  <text x="528" y="461" text-anchor="middle" font-size="10.5" fill="#6B7280">key-exchange · chat</text>
 
   <!-- Relay <-> Bob -->
-  <text x="1130" y="382" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F2937">WebSocket JSON</text>
-  <text x="1130" y="398" text-anchor="middle" font-size="11.5" fill="#4B5563">(Public Keys, IV, Ciphertext)</text>
-  <line x1="1052" y1="412" x2="1228" y2="412" stroke="#374151" stroke-width="2.4" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <line x1="1080" y1="480" x2="1215" y2="480" stroke="#374151" stroke-width="2.2" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="1086" y="430" width="120" height="38" rx="8" fill="#FFFFFF"/>
+  <text x="1146" y="446" text-anchor="middle" font-size="11.5" font-weight="700" fill="#374151">WebSocket JSON</text>
+  <text x="1146" y="461" text-anchor="middle" font-size="10.5" fill="#6B7280">ready · key-exchange · chat</text>
 
-  <!-- Footer caption -->
-  <line x1="40" y1="754" x2="1640" y2="754" stroke="#E5E7EB" stroke-width="1"/>
-  <text x="840" y="788" text-anchor="middle" font-size="15" font-weight="600" fill="#374151">Private keys stay in Blue zones. Only ciphertext and public keys cross the Red zone.</text>
+  <!-- trace arrows back to relay view -->
+  <line x1="560" y1="540" x2="690" y2="570" stroke="#9CA3AF" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow-end)"/>
+  <rect x="470" y="548" width="118" height="34" rx="8" fill="#FFFFFF"/>
+  <text x="529" y="562" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6B7280">trace events</text>
+  <text x="529" y="576" text-anchor="middle" font-size="9.5" fill="#9CA3AF">drive animation</text>
+
+  <line x1="1120" y1="540" x2="990" y2="570" stroke="#9CA3AF" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow-end)"/>
+  <rect x="1094" y="548" width="118" height="34" rx="8" fill="#FFFFFF"/>
+  <text x="1153" y="562" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6B7280">trace events</text>
+  <text x="1153" y="576" text-anchor="middle" font-size="9.5" fill="#9CA3AF">drive animation</text>
+
+  <!-- Footer -->
+  <rect x="40" y="842" width="1600" height="40" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="840" y="867" text-anchor="middle" font-size="13" fill="#374151">Separate browser JS contexts isolate Alice's and Bob's keys; the relay is a blind courier during normal E2EE and never receives private keys or Safety Numbers.</text>
 </svg>
